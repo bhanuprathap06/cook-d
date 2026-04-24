@@ -1,26 +1,214 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/* ─────────────────────────────────────────────────────────────
+   cook'd — design tokens
+   Theme variables are swappable via [data-theme="..."].
+   Tailwind v4 @theme below exposes them as utility classes
+   (e.g. bg-theme-primary, text-theme-text, etc).
+   ───────────────────────────────────────────────────────────── */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Semantic theme variables — overridden per theme below */
+  --theme-primary:   #111111;
+  --theme-secondary: #ff4d4d;
+  --theme-accent:    #f97316;
+  --theme-bg:        #f7f7f7;
+  --theme-surface:   #ffffff;
+  --theme-text:      #111111;
+  --theme-muted:     #6b7280;
+  --theme-border:    rgba(17, 17, 17, 0.08);
+  --theme-highlight: #85a818;
+  --theme-ring:      rgba(17, 17, 17, 0.12);
+
+  /* Fixed accent palette (used for semantic signals, independent of theme) */
+  --signal-safe:     #85a818;
+  --signal-warn:     #f97316;
+  --signal-danger:   #ff4d4d;
+  --signal-info:     #0ea5e9;
+  --signal-focus:    #8b5cf6;
+
+  /* Motion */
+  --ease-out-soft:   cubic-bezier(0.34, 0.15, 0.16, 0.96);
+  --ease-spring:     cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Radius scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
+/* ─── Themes ─────────────────────────────────────────────── */
+
+[data-theme="minimalist-light"] {
+  --theme-primary:   #111111;
+  --theme-secondary: #ff4d4d;
+  --theme-accent:    #f97316;
+  --theme-bg:        #fafafa;
+  --theme-surface:   #ffffff;
+  --theme-text:      #0a0a0a;
+  --theme-muted:     #6b7280;
+  --theme-border:    rgba(10, 10, 10, 0.08);
+  --theme-highlight: #85a818;
+  --theme-ring:      rgba(10, 10, 10, 0.12);
+}
+
+[data-theme="minimalist-dark"] {
+  --theme-primary:   #f5f5f5;
+  --theme-secondary: #ff4d4d;
+  --theme-accent:    #a3e635;
+  --theme-bg:        #0a0a0a;
+  --theme-surface:   #141414;
+  --theme-text:      #f5f5f5;
+  --theme-muted:     #a1a1aa;
+  --theme-border:    rgba(245, 245, 245, 0.08);
+  --theme-highlight: #a3e635;
+  --theme-ring:      rgba(245, 245, 245, 0.14);
+}
+
+[data-theme="brutalist"] {
+  --theme-primary:   #ceff1c;
+  --theme-secondary: #ff003c;
+  --theme-accent:    #3b82f6;
+  --theme-bg:        #050505;
+  --theme-surface:   #0d0d0d;
+  --theme-text:      #fdfdfd;
+  --theme-muted:     #8a8a8a;
+  --theme-border:    #fdfdfd;
+  --theme-highlight: #ceff1c;
+  --theme-ring:      rgba(253, 253, 253, 0.5);
+}
+
+[data-theme="gojo"] {
+  --theme-primary:   #8a2be2;
+  --theme-secondary: #ff4d4d;
+  --theme-accent:    #00ffff;
+  --theme-bg:        #00001a;
+  --theme-surface:   #0a0a2e;
+  --theme-text:      #ffffff;
+  --theme-muted:     #8b95c8;
+  --theme-border:    rgba(138, 43, 226, 0.25);
+  --theme-highlight: #00ffff;
+  --theme-ring:      rgba(138, 43, 226, 0.4);
+}
+
+[data-theme="matcha"] {
+  --theme-primary:   #4a7c59;
+  --theme-secondary: #d97757;
+  --theme-accent:    #c1d8b3;
+  --theme-bg:        #f4f1e8;
+  --theme-surface:   #ffffff;
+  --theme-text:      #2d3e2c;
+  --theme-muted:     #6b7a6b;
+  --theme-border:    rgba(45, 62, 44, 0.1);
+  --theme-highlight: #85a818;
+  --theme-ring:      rgba(74, 124, 89, 0.2);
+}
+
+/* ─── Tailwind v4 theme bridge ───────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-theme-primary:   var(--theme-primary);
+  --color-theme-secondary: var(--theme-secondary);
+  --color-theme-accent:    var(--theme-accent);
+  --color-theme-bg:        var(--theme-bg);
+  --color-theme-surface:   var(--theme-surface);
+  --color-theme-text:      var(--theme-text);
+  --color-theme-muted:     var(--theme-muted);
+  --color-theme-border:    var(--theme-border);
+  --color-theme-highlight: var(--theme-highlight);
+  --color-theme-ring:      var(--theme-ring);
+
+  --color-signal-safe:   var(--signal-safe);
+  --color-signal-warn:   var(--signal-warn);
+  --color-signal-danger: var(--signal-danger);
+  --color-signal-info:   var(--signal-info);
+  --color-signal-focus:  var(--signal-focus);
+
+  --font-sans:    var(--font-afacad);
+  --font-display: var(--font-montserrat);
+  --font-mono:    var(--font-geist-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ───────────────────────────────────────────────── */
+
+html, body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--font-afacad), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
+
+::selection {
+  background: var(--theme-highlight);
+  color: var(--theme-bg);
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--theme-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--theme-surface) inset;
+}
+
+/* ─── Utilities ──────────────────────────────────────────── */
+
+@layer utilities {
+  /* Opacity-blended theme tones (for hover/muted surfaces) */
+  .bg-theme-text\/5   { background-color: color-mix(in srgb, var(--theme-text) 5%,  transparent); }
+  .bg-theme-text\/8   { background-color: color-mix(in srgb, var(--theme-text) 8%,  transparent); }
+  .bg-theme-text\/10  { background-color: color-mix(in srgb, var(--theme-text) 10%, transparent); }
+  .bg-theme-text\/15  { background-color: color-mix(in srgb, var(--theme-text) 15%, transparent); }
+  .bg-theme-text\/20  { background-color: color-mix(in srgb, var(--theme-text) 20%, transparent); }
+
+  .text-theme-muted   { color: color-mix(in srgb, var(--theme-text) 55%, transparent); }
+  .text-theme-subtle  { color: color-mix(in srgb, var(--theme-text) 35%, transparent); }
+  .text-theme-faint   { color: color-mix(in srgb, var(--theme-text) 20%, transparent); }
+
+  .border-theme-subtle { border-color: color-mix(in srgb, var(--theme-text) 8%,  transparent); }
+  .border-theme-hair   { border-color: color-mix(in srgb, var(--theme-text) 12%, transparent); }
+
+  /* Signal tones (attendance safe/warn/danger etc) */
+  .bg-signal-safe\/10   { background-color: color-mix(in srgb, var(--signal-safe)   10%, transparent); }
+  .bg-signal-warn\/10   { background-color: color-mix(in srgb, var(--signal-warn)   10%, transparent); }
+  .bg-signal-danger\/10 { background-color: color-mix(in srgb, var(--signal-danger) 10%, transparent); }
+  .bg-signal-focus\/10  { background-color: color-mix(in srgb, var(--signal-focus)  10%, transparent); }
+
+  /* Hide scrollbar but keep scroll */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Brutalist sharp shadow */
+  .shadow-brut    { box-shadow: 4px 4px 0 0 var(--theme-text); }
+  .shadow-brut-lg { box-shadow: 8px 8px 0 0 var(--theme-text); }
+}
+
+/* ─── Motion ─────────────────────────────────────────────── */
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+@keyframes rise {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%      { transform: scale(1.02); opacity: 1; }
+}
+
+.animate-rise        { animation: rise 0.4s var(--ease-out-soft) forwards; }
+.animate-pulse-soft  { animation: pulse-soft 2.5s ease-in-out infinite; }
+.animate-breathe     { animation: breathe 4s ease-in-out infinite; }

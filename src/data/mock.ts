@@ -1,0 +1,63 @@
+import { AcademiaData } from "@/types";
+import { buildAttendanceRecord } from "@/lib/attendance";
+
+export const MOCK_DATA: AcademiaData = {
+  student: {
+    name: "bhanu prathap",
+    registrationNumber: "RA24011xxxx",
+    program: "B.Tech CSE",
+    year: 2,
+    section: "D",
+    batch: "2024-28",
+  },
+  courses: [
+    { code: "21CSC206T", title: "Software Engineering", slot: "A", credits: 3, faculty: "Dr. Iyer" },
+    { code: "21CSS201T", title: "Computer Organization & Architecture", slot: "B", credits: 4, faculty: "Prof. Rao" },
+    { code: "21CSC202J", title: "Operating Systems", slot: "C", credits: 4, faculty: "Dr. Menon" },
+    { code: "21MAB204T", title: "Probability & Queueing Theory", slot: "D", credits: 4, faculty: "Prof. Das" },
+    { code: "21LEH104T", title: "Technical English", slot: "E", credits: 2, faculty: "Dr. Krishnan" },
+    { code: "21CSC203P", title: "Advanced Programming Practice", slot: "P1", credits: 2, faculty: "Prof. Nair", category: "Practical" },
+  ],
+  attendance: [
+    buildAttendanceRecord("21CSC206T", 34, 42),
+    buildAttendanceRecord("21CSS201T", 27, 40),
+    buildAttendanceRecord("21CSC202J", 38, 44),
+    buildAttendanceRecord("21MAB204T", 29, 45),
+    buildAttendanceRecord("21LEH104T", 18, 24),
+    buildAttendanceRecord("21CSC203P", 14, 16),
+  ],
+  marks: [
+    { courseCode: "21CSC206T", assessment: "CT-1", scored: 38, max: 50, weight: 15 },
+    { courseCode: "21CSC206T", assessment: "CT-2", scored: 41, max: 50, weight: 15 },
+    { courseCode: "21CSC206T", assessment: "Assignment", scored: 18, max: 20, weight: 10 },
+    { courseCode: "21CSS201T", assessment: "CT-1", scored: 29, max: 50, weight: 15 },
+    { courseCode: "21CSS201T", assessment: "CT-2", scored: 34, max: 50, weight: 15 },
+    { courseCode: "21CSC202J", assessment: "CT-1", scored: 44, max: 50, weight: 15 },
+    { courseCode: "21CSC202J", assessment: "CT-2", scored: 46, max: 50, weight: 15 },
+    { courseCode: "21MAB204T", assessment: "CT-1", scored: 22, max: 50, weight: 15 },
+    { courseCode: "21MAB204T", assessment: "CT-2", scored: 31, max: 50, weight: 15 },
+    { courseCode: "21LEH104T", assessment: "CT-1", scored: 42, max: 50, weight: 15 },
+    { courseCode: "21CSC203P", assessment: "Lab Eval", scored: 44, max: 50, weight: 40 },
+  ],
+  timetable: [
+    { day: 0, start: "09:00", end: "09:50", courseCode: "21CSC206T", room: "TP-204", type: "theory" },
+    { day: 0, start: "10:00", end: "10:50", courseCode: "21CSS201T", room: "TP-204", type: "theory" },
+    { day: 0, start: "11:00", end: "12:40", courseCode: "21CSC203P", room: "Lab-3", type: "lab" },
+    { day: 1, start: "09:00", end: "09:50", courseCode: "21MAB204T", room: "TP-204", type: "theory" },
+    { day: 1, start: "10:00", end: "10:50", courseCode: "21CSC202J", room: "TP-204", type: "theory" },
+    { day: 1, start: "14:00", end: "14:50", courseCode: "21LEH104T", room: "TP-101", type: "theory" },
+    { day: 2, start: "09:00", end: "09:50", courseCode: "21CSC206T", room: "TP-204", type: "theory" },
+    { day: 2, start: "10:00", end: "10:50", courseCode: "21MAB204T", room: "TP-204", type: "theory" },
+    { day: 3, start: "09:00", end: "09:50", courseCode: "21CSS201T", room: "TP-204", type: "theory" },
+    { day: 3, start: "11:00", end: "12:40", courseCode: "21CSC203P", room: "Lab-3", type: "lab" },
+    { day: 4, start: "09:00", end: "09:50", courseCode: "21CSC202J", room: "TP-204", type: "theory" },
+    { day: 4, start: "10:00", end: "10:50", courseCode: "21LEH104T", room: "TP-101", type: "theory" },
+  ],
+  calendar: [
+    { date: "2026-04-25", title: "Mid-sem break", kind: "holiday" },
+    { date: "2026-05-02", title: "SE end-sem", kind: "exam", description: "Software Engineering theory exam" },
+    { date: "2026-05-06", title: "OS end-sem", kind: "exam" },
+    { date: "2026-05-10", title: "PQT end-sem", kind: "exam" },
+  ],
+  lastSyncedAt: new Date().toISOString(),
+};
